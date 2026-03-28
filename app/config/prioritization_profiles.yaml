@@ -1,0 +1,51 @@
+default_profile: balanced
+profiles:
+  - id: balanced
+    name: Balanced
+    thresholds:
+      surge_velocity: 3.0
+      mutation_events: 1
+      campaign_recurrence: 1
+      cross_platform_min: 3
+      high_risk_actor_count: 1
+  - id: aggressive
+    name: Aggressive
+    thresholds:
+      surge_velocity: 2.0
+      mutation_events: 1
+      campaign_recurrence: 1
+      cross_platform_min: 2
+      high_risk_actor_count: 1
+  - id: conservative
+    name: Conservative
+    thresholds:
+      surge_velocity: 4.0
+      mutation_events: 2
+      campaign_recurrence: 2
+      cross_platform_min: 4
+      high_risk_actor_count: 2
+mission_watchlists:
+  - id: election_integrity
+    name: Election Integrity
+    description: Narratives affecting voting trust, ballot legitimacy, turnout, or election administration.
+    keywords:
+      - election
+      - ballot
+      - voter fraud
+      - turnout
+  - id: public_health
+    name: Public Health
+    description: Narratives affecting vaccine confidence, outbreaks, emergency guidance, or health institutions.
+    keywords:
+      - vaccine
+      - outbreak
+      - health ministry
+      - hospital
+  - id: conflict_escalation
+    name: Conflict Escalation
+    description: Narratives accelerating military, diplomatic, or communal conflict.
+    keywords:
+      - attack
+      - retaliation
+      - border
+      - missile

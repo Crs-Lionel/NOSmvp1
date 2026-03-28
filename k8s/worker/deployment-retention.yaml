@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: narrative-os-retention-worker
+  namespace: narrative-os
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: narrative-os-retention-worker
+  template:
+    metadata:
+      labels:
+        app: narrative-os-retention-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: retention-worker
+          image: narrative-os:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "app.workers.retention_worker"]
+          envFrom:
+            - configMapRef:
+                name: narrative-os-config
+            - secretRef:
+                name: narrative-os-secrets
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://narrative:$(POSTGRES_PASSWORD)@postgres:5432/narrative_os"
+            - name: DATA_RETENTION_DAYS
+              value: "90"
+            - name: AUDIT_RETENTION_DAYS
+              value: "365"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

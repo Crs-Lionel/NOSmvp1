@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    service: narrative-os
+
+scrape_configs:
+  # ── Narrative OS API /metrics endpoint ────────────────────────────────────
+  - job_name: narrative_os_api
+    static_configs:
+      - targets: ["api:8000"]
+    metrics_path: /api/v1/metrics
+    scrape_interval: 30s
+
+  # ── Prometheus self-monitoring ─────────────────────────────────────────────
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

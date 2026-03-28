@@ -1,0 +1,79 @@
+# API: only ingress gateway may call it
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-ingress-to-api
+  namespace: narrative-os
+spec:
+  selector:
+    matchLabels:
+      app: narrative-os-api
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account"]
+---
+# Worker: only API may call it
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-api-to-worker
+  namespace: narrative-os
+spec:
+  selector:
+    matchLabels:
+      app: narrative-os-worker
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/narrative-os/sa/narrative-os-api"]
+---
+# Postgres: only API and worker
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-app-to-postgres
+  namespace: narrative-os
+spec:
+  selector:
+    matchLabels:
+      app: postgres
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/narrative-os/sa/narrative-os-api"
+              - "cluster.local/ns/narrative-os/sa/narrative-os-worker"
+              - "cluster.local/ns/narrative-os/sa/narrative-os-retention-worker"
+---
+# Redis: only API and worker
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-app-to-redis
+  namespace: narrative-os
+spec:
+  selector:
+    matchLabels:
+      app: redis
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/narrative-os/sa/narrative-os-api"
+              - "cluster.local/ns/narrative-os/sa/narrative-os-worker"
+---
+# Deny everything else
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: deny-all
+  namespace: narrative-os
+spec:
+  action: DENY
+  rules:
+    - {}

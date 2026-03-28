@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "narrative-os.fullname" . }}-worker
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "narrative-os.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount.worker }}
+  selector:
+    matchLabels:
+      app: {{ include "narrative-os.fullname" . }}-worker
+  template:
+    metadata:
+      labels:
+        {{- include "narrative-os.selectorLabels" . | nindent 8 }}
+        app: {{ include "narrative-os.fullname" . }}-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: worker
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "scripts/run_pipeline.py"]
+          envFrom:
+            - configMapRef:
+                name: {{ include "narrative-os.fullname" . }}-config
+            - secretRef:
+                name: {{ include "narrative-os.fullname" . }}-secrets
+          env:
+            - name: DATABASE_URL
+              value: {{ include "narrative-os.databaseUrl" . | quote }}
+            - name: QUEUE_REDIS_URL
+              value: "redis://redis:6379/0"
+          resources:
+            {{- toYaml .Values.resources.worker | nindent 12 }}

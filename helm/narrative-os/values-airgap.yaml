@@ -1,0 +1,21 @@
+## Air-Gap — fully offline, zero external calls
+llmProvider: ollama
+airGap:
+  enabled: true
+image:
+  pullPolicy: Never
+embedding:
+  offline: true
+secrets:
+  provider: vault   # local Vault instance
+autoscaling:
+  enabled: false
+monitoring:
+  prometheus:
+    enabled: true
+  grafana:
+    enabled: true
+  jaeger:
+    enabled: false  # reduce footprint
+  loki:
+    enabled: false  # reduce footprint

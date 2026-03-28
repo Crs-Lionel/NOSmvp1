@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "narrative-os.fullname" . }}-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "narrative-os.labels" . | nindent 4 }}
+    app: {{ include "narrative-os.fullname" . }}-api
+spec:
+  replicas: {{ .Values.replicaCount.api }}
+  selector:
+    matchLabels:
+      app: {{ include "narrative-os.fullname" . }}-api
+  template:
+    metadata:
+      labels:
+        {{- include "narrative-os.selectorLabels" . | nindent 8 }}
+        app: {{ include "narrative-os.fullname" . }}-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: {{ include "narrative-os.fullname" . }}-config
+            - secretRef:
+                name: {{ include "narrative-os.fullname" . }}-secrets
+          env:
+            - name: DATABASE_URL
+              value: {{ include "narrative-os.databaseUrl" . | quote }}
+            - name: QUEUE_REDIS_URL
+              value: "redis://redis:6379/0"
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources.api | nindent 12 }}

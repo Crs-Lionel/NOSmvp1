@@ -1,0 +1,16 @@
+{
+  "storyboard": "Response story",
+  "purpose": "Show governed anti-narrative creation and approval workflow.",
+  "capture_targets": [
+    "response workspace summary",
+    "approval queue",
+    "deployment readiness",
+    "governance and review markers"
+  ],
+  "required_signals": [
+    "generated_assets",
+    "approval_queue",
+    "deployment_channels"
+  ],
+  "asset_file": "response_story.png"
+}

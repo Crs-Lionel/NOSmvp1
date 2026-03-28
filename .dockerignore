@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Secrets and local config
+.env.local
+.env.dev
+.env.prod
+*.key
+*.pem
+
+# Data and logs
+logs/
+*.db
+*.sqlite
+*.sqlite3
+narratives.db
+
+# Tests and CI
+.pytest_cache/
+.coverage
+htmlcov/
+.github/
+
+# IDE and OS
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Docker itself
+Dockerfile
+docker-compose.yml
+.dockerignore

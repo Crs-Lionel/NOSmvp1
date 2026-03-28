@@ -1,0 +1,84 @@
+# Edge Deployment Profile
+# ─────────────────────────────────────────────────────────────────────────────
+# Lightweight profile for edge nodes operating near data sources.
+# Reduces the full stack to: API + Worker + SQLite + in-process queue.
+# No Redis, no Postgres, no monitoring stack required.
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.edge.yml up -d
+#
+# Resource target: 2 vCPU / 4GB RAM minimum
+# Storage: 10GB for DB + logs
+#
+# What's removed:
+#   - Postgres (replaced by SQLite)
+#   - Redis (replaced by in-process memory queue)
+#   - Prometheus, Grafana, Jaeger, Loki, Promtail
+#   - Dashboard (optional — re-enable if screen access available)
+#   - Retention worker (handled by SQLite WAL cleanup)
+#
+# What's kept:
+#   - FastAPI (REST API for push-based signal export)
+#   - Pipeline worker (collect → cluster → score)
+#   - LLM backend (openrouter or ollama depending on connectivity)
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+  # ── Disable heavyweight services ──────────────────────────────────────────
+  postgres:
+    profiles: ["disabled"]
+
+  redis:
+    profiles: ["disabled"]
+
+  prometheus:
+    profiles: ["disabled"]
+
+  grafana:
+    profiles: ["disabled"]
+
+  jaeger:
+    profiles: ["disabled"]
+
+  loki:
+    profiles: ["disabled"]
+
+  promtail:
+    profiles: ["disabled"]
+
+  dashboard:
+    profiles: ["disabled"]
+
+  retention-worker:
+    profiles: ["disabled"]
+
+  # ── API: SQLite + in-process queue + single worker ────────────────────────
+  api:
+    environment:
+      DATABASE_BACKEND: sqlite
+      DATABASE_URL: ""
+      QUEUE_BACKEND: memory
+      QUEUE_REDIS_URL: ""
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      APP_ENV: edge
+    # Remove postgres/redis dependencies
+    depends_on: {}
+
+  # ── Worker: same lightweight config ──────────────────────────────────────
+  worker:
+    environment:
+      DATABASE_BACKEND: sqlite
+      DATABASE_URL: ""
+      QUEUE_BACKEND: memory
+      QUEUE_REDIS_URL: ""
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      APP_ENV: edge
+    depends_on: {}
+    # Single worker on edge — no need for restart fuse complexity
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G

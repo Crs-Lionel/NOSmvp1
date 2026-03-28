@@ -1,0 +1,16 @@
+{
+  "storyboard": "Command story",
+  "purpose": "Show the decision surface and immediate operator direction.",
+  "capture_targets": [
+    "workflow navigation and breadcrumbs",
+    "command summary cards",
+    "top threats",
+    "selected narrative trust and status"
+  ],
+  "required_signals": [
+    "top_threats",
+    "nti_scores",
+    "pipeline_health"
+  ],
+  "asset_file": "command_story.png"
+}

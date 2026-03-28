@@ -1,0 +1,74 @@
+owner: Chief Architecture
+review_cadence: quarterly
+approval_policy:
+  numeric_claims:
+    required_approvers:
+      - Chief Architecture
+      - Product
+      - GTM
+    benchmark_required: true
+  competitive_claims:
+    required_approvers:
+      - Chief Architecture
+      - Product
+      - Legal Review
+    benchmark_required: true
+  enterprise_mission_claims:
+    required_approvers:
+      - Chief Architecture
+      - Security / Governance
+      - Product
+    benchmark_required: false
+claims:
+  - id: nos_detect_investigate_respond_measure
+    claim: Narrative OS is a narrative decision system organized around Detect -> Investigate -> Respond -> Measure.
+    status: can_claim_now
+    evidence_owner: Chief Architecture
+    capability_tier: workflow
+    benchmark_metric: workflow implemented in product and dashboard
+    evidence:
+      - docs/status/CHIEF_ARCHITECT_DASHBOARD_REDESIGN_PROGRAM_2026-03-23.md
+      - dashboard.py
+    notes: Safe narrative-operations framing.
+  - id: nos_multi_source_detection
+    claim: Narrative OS supports multi-source narrative detection across public, licensed, and controlled collection surfaces.
+    status: can_claim_now
+    evidence_owner: Product Platform
+    capability_tier: ingestion
+    benchmark_metric: runtime capability inventory and source catalog available
+    evidence:
+      - docs/product/CAPABILITY_CATALOG.md
+      - app/services/source_registry.py
+      - app/services/runtime_capabilities.py
+    notes: Use without public provider-count marketing.
+  - id: nos_governed_response_generation
+    claim: Narrative OS supports AI-assisted response generation with approval and governed deployment controls.
+    status: can_claim_now
+    evidence_owner: Response Systems
+    capability_tier: action
+    benchmark_metric: approval workflow and deployment preflight present
+    evidence:
+      - app/services/approval_queue.py
+      - app/deployment/deployment_engine.py
+      - app/dashboard/views/respond.py
+    notes: Keep language human-in-the-loop.
+  - id: nos_outcome_measurement
+    claim: Narrative OS measures post-response outcome using trajectory and effectiveness workflows.
+    status: can_claim_after_validation
+    evidence_owner: Measurement Systems
+    capability_tier: measure
+    benchmark_metric: minimum evaluated deployment count and attribution review
+    evidence:
+      - app/services/response_effectiveness.py
+      - app/services/trajectory_tracker.py
+      - app/dashboard/views/measure.py
+    notes: Avoid causal guarantees in public copy.
+  - id: nos_real_time_claim
+    claim: Narrative OS provides real-time narrative operations.
+    status: do_not_claim
+    evidence_owner: Chief Architecture
+    capability_tier: claim_guardrail
+    benchmark_metric: published source-class freshness SLA and measured latency proof
+    evidence:
+      - docs/status/CHIEF_ARCHITECT_MARKET_READINESS_UPGRADE_TODO_2026-03-23.md
+    notes: Do not use until latency proof exists.

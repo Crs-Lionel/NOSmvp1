@@ -1,0 +1,107 @@
+## Narrative OS — Default Helm Values
+## Override per deployment mode using values-saas.yaml / values-vpc.yaml / values-onprem.yaml / values-airgap.yaml
+
+replicaCount:
+  api: 2
+  worker: 1
+  dashboard: 1
+
+image:
+  repository: narrative-os
+  tag: latest
+  pullPolicy: IfNotPresent
+
+## LLM backend: openrouter | ollama | stub
+llmProvider: openrouter
+ollamaEndpoint: "http://ollama:11434"
+
+## Embedding
+embedding:
+  offline: true
+  modelName: "sentence-transformers/all-MiniLM-L6-v2"
+
+## Database
+postgres:
+  enabled: true
+  storage: 10Gi
+  database: narrative_os
+  user: narrative
+
+## Queue
+redis:
+  enabled: true
+
+## Multi-tenancy
+multiTenant:
+  enabled: false
+
+## Secrets backend: env | vault | aws_secrets_manager
+secrets:
+  provider: env
+  vault:
+    addr: "http://vault:8200"
+    secretPath: "secret/narrative-os"
+  aws:
+    secretName: "narrative-os/secrets"
+    region: "us-east-1"
+
+## Autoscaling
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+## Ingress
+ingress:
+  enabled: true
+  className: nginx
+  host: narrative-os.local
+  tls: []
+
+## Resource limits
+resources:
+  api:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  worker:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+
+## Monitoring stack
+monitoring:
+  prometheus:
+    enabled: true
+    retention: 30d
+  grafana:
+    enabled: true
+  jaeger:
+    enabled: true
+  loki:
+    enabled: true
+
+## Federation (opt-in)
+federation:
+  enabled: false
+  endpoint: ""
+  instanceId: ""
+
+## Deployment modes
+airGap:
+  enabled: false
+
+edge:
+  enabled: false
+
+## Data retention
+retention:
+  dataDays: 90
+  auditDays: 365

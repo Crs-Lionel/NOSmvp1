@@ -1,0 +1,16 @@
+{
+  "storyboard": "Outcome story",
+  "purpose": "Show measurable impact and next-step guidance.",
+  "capture_targets": [
+    "outcome review",
+    "response effectiveness summary",
+    "NTI trajectory",
+    "baseline comparison and next-step guidance"
+  ],
+  "required_signals": [
+    "deployments",
+    "trajectory",
+    "effectiveness"
+  ],
+  "asset_file": "outcome_story.png"
+}

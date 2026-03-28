@@ -1,0 +1,14 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",  # line too long — handled by formatter
+    "E402",  # module-level import not at top (common in test files with monkeypatching)
+    "F401",  # imported but unused — too noisy for initial pass
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["E402", "F811"]

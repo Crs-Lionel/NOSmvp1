@@ -1,0 +1,87 @@
+# Air-Gap Deployment Override
+# ─────────────────────────────────────────────────────────────────────────────
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.airgap.yml up -d
+#
+# What this override does:
+#   1. Switches LLM backend to Ollama (local, zero outbound)
+#   2. Sets TRANSFORMERS_OFFLINE=1 so no HuggingFace downloads occur at runtime
+#   3. Disables Jaeger (reduces footprint; replace with local trace sink if needed)
+#   4. Adds Ollama service (local LLM inference server)
+#   5. Forces image pull policy to IfNotPresent (images must be pre-loaded)
+#   6. Removes any external API key requirements that would fail offline
+#
+# Prerequisites:
+#   - All Docker images must be loaded via: docker load < image.tar
+#   - Model weights must be bundled in the image (SKIP_MODEL_DOWNLOAD=0 at build)
+#   - Ollama model must be pre-pulled: docker exec ollama ollama pull <model>
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+  # ── Disable Jaeger (not needed in air-gap; saves ~500MB) ──────────────────
+  jaeger:
+    profiles: ["disabled"]
+
+  # ── API: switch to Ollama + offline embedding ─────────────────────────────
+  api:
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_ENDPOINT: http://ollama:11434
+      EMBEDDING_OFFLINE: "true"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      # Disable OpenRouter key requirement
+      OPENROUTER_API_KEY: "airgap-disabled"
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # ── Worker: same offline settings ────────────────────────────────────────
+  worker:
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_ENDPOINT: http://ollama:11434
+      EMBEDDING_OFFLINE: "true"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OPENROUTER_API_KEY: "airgap-disabled"
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # ── Dashboard: offline ────────────────────────────────────────────────────
+  dashboard:
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_ENDPOINT: http://ollama:11434
+      EMBEDDING_OFFLINE: "true"
+
+  # ── Ollama: local LLM inference ───────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:11434/api/tags || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    # GPU support (optional — remove deploy section for CPU-only)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  ollama_models:

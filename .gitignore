@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.coverage
+.pytest_tmp/
+tests_artifacts/
+pytest-cache-files-*/
+htmlcov/
+.tmp/
+.pip-cache/
+
+# Virtual Environment
+venv/
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+deployment_log.txt
+logs/
+
+# Local tool state
+.claude/
+*.tmp.*
+tmp_dashboard_snippet.txt
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+# Enforce strict mTLS for all pods in the narrative-os namespace.
+# Requires Istio installed in the cluster with sidecar injection enabled.
+# Enable injection: kubectl label namespace narrative-os istio-injection=enabled
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: narrative-os-mtls
+  namespace: narrative-os
+spec:
+  mtls:
+    mode: STRICT

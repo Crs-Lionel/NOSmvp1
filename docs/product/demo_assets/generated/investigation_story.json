@@ -1,0 +1,16 @@
+{
+  "storyboard": "Investigation story",
+  "purpose": "Show a full narrative case file with evidence and linkage.",
+  "capture_targets": [
+    "case file summary",
+    "timeline and mutation summary",
+    "actor and source linkage",
+    "annotations and saved snapshots"
+  ],
+  "required_signals": [
+    "source_provenance",
+    "propagation",
+    "actors"
+  ],
+  "asset_file": "investigation_story.png"
+}

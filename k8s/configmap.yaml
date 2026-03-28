@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: narrative-os-config
+  namespace: narrative-os
+data:
+  APP_ENV: "production"
+  DATABASE_BACKEND: "postgres"
+  QUEUE_BACKEND: "redis"
+  OTEL_SERVICE_NAME: "narrative-os"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318"
+  LLM_PROVIDER: "openrouter"
+  EMBEDDING_OFFLINE: "true"
+  TRANSFORMERS_OFFLINE: "1"
+  HF_DATASETS_OFFLINE: "1"
+  MULTI_TENANT: "false"
+  NARRATIVE_CONTEXT: ""

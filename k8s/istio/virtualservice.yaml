@@ -1,0 +1,26 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: narrative-os-api
+  namespace: narrative-os
+spec:
+  hosts:
+    - narrative-os-api
+  http:
+    - match:
+        - uri:
+            prefix: /
+      timeout: 30s
+      retries:
+        attempts: 3
+        perTryTimeout: 10s
+        retryOn: "503,504,connect-failure,reset"
+      headers:
+        request:
+          add:
+            X-NOS-Instance-ID: "narrative-os-primary"
+      route:
+        - destination:
+            host: narrative-os-api
+            port:
+              number: 8000

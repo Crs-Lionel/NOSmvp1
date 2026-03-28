@@ -1,0 +1,243 @@
+/*
+ * Narrative OS — Mobile-Responsive Dashboard CSS
+ *
+ * Injected into the Streamlit dashboard for responsive layout.
+ * Optimised for 375px (iPhone SE) through 768px (tablet) viewports.
+ *
+ * Inject with:
+ *   import pathlib
+ *   css = pathlib.Path("app/assets/mobile.css").read_text()
+ *   st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+ */
+
+/* ── Global resets ────────────────────────────────────────────────────────── */
+
+/* Ensure full width on small screens */
+.stApp {
+    max-width: 100% !important;
+}
+
+/* Reduce horizontal padding on small screens */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 1rem !important;
+    }
+}
+
+/* ── Metrics / KPI row ───────────────────────────────────────────────────── */
+
+/* Stack metric columns vertically on mobile */
+@media (max-width: 640px) {
+    [data-testid="column"] {
+        min-width: 45% !important;
+        flex-basis: 45% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    [data-testid="column"] {
+        min-width: 100% !important;
+        flex-basis: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* Larger metric value text for readability on mobile */
+@media (max-width: 768px) {
+    [data-testid="stMetricValue"] {
+        font-size: 1.6rem !important;
+    }
+    [data-testid="stMetricLabel"] {
+        font-size: 0.75rem !important;
+    }
+}
+
+/* ── Buttons (Approve / Reject / Request Edit) ───────────────────────────── */
+
+/* Larger tap targets on touch screens */
+@media (max-width: 768px) {
+    .stButton > button {
+        min-height: 48px !important;
+        font-size: 1rem !important;
+        padding: 0.6rem 1.2rem !important;
+        border-radius: 8px !important;
+        width: 100% !important;
+        margin-bottom: 0.4rem !important;
+    }
+}
+
+/* ── Data tables ─────────────────────────────────────────────────────────── */
+
+/* Horizontal scroll for tables that can't stack */
+@media (max-width: 768px) {
+    [data-testid="stDataFrame"] {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Compact table font */
+    [data-testid="stDataFrame"] table {
+        font-size: 0.7rem !important;
+    }
+
+    /* Reduce cell padding */
+    [data-testid="stDataFrame"] td,
+    [data-testid="stDataFrame"] th {
+        padding: 4px 6px !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+
+/* Collapse sidebar by default on small screens */
+@media (max-width: 640px) {
+    [data-testid="stSidebar"] {
+        width: 0 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] {
+        display: flex !important;
+    }
+}
+
+/* ── Charts / Plotly ─────────────────────────────────────────────────────── */
+
+/* Allow charts to resize to available width */
+@media (max-width: 768px) {
+    .js-plotly-plot {
+        max-width: 100% !important;
+    }
+
+    /* Simplify legend on small screens */
+    .js-plotly-plot .legend {
+        font-size: 9px !important;
+    }
+}
+
+/* ── Text areas (content preview) ───────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .stTextArea textarea {
+        font-size: 0.85rem !important;
+        min-height: 80px !important;
+    }
+}
+
+/* ── Section headers ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.4rem !important;
+    }
+    h2 {
+        font-size: 1.2rem !important;
+    }
+    h3 {
+        font-size: 1.05rem !important;
+    }
+}
+
+/* ── Expanders (approval queue items) ───────────────────────────────────── */
+
+@media (max-width: 768px) {
+    [data-testid="stExpander"] {
+        border-radius: 8px !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* Full-width expander headers */
+    [data-testid="stExpander"] summary {
+        padding: 0.75rem !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ── NTI score badges ────────────────────────────────────────────────────── */
+
+/* Make CRITICAL/HIGH/MEDIUM/LOW badges larger on mobile */
+.tier-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+    .tier-badge {
+        padding: 8px 18px;
+        font-size: 1.1rem;
+    }
+}
+
+/* ── Alert / notification banners ───────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    [data-testid="stAlert"] {
+        font-size: 0.85rem !important;
+        padding: 0.6rem 0.8rem !important;
+    }
+}
+
+/* ── Selectbox / dropdowns ───────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    [data-testid="stSelectbox"] > div {
+        min-height: 44px !important;
+    }
+
+    [data-testid="stSelectbox"] label {
+        font-size: 0.85rem !important;
+    }
+}
+
+/* ── Pipeline health status indicators ──────────────────────────────────── */
+
+/* Green/yellow/red dot indicators */
+.status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .status-dot {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* ── Scrollable containers ───────────────────────────────────────────────── */
+
+/* Prevent content overflow */
+@media (max-width: 768px) {
+    .element-container {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+}
+
+/* ── Print / PDF optimisations ───────────────────────────────────────────── */
+
+@media print {
+    [data-testid="stSidebar"],
+    [data-testid="stToolbar"],
+    .stButton {
+        display: none !important;
+    }
+
+    .block-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+}

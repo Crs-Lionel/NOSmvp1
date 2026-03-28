@@ -1,0 +1,22 @@
+## On-Premises — installed within client infrastructure
+replicaCount:
+  api: 2
+  worker: 1
+llmProvider: ollama
+image:
+  pullPolicy: Never   # images loaded locally via docker load
+secrets:
+  provider: vault
+autoscaling:
+  enabled: false      # no cloud autoscaler; scale manually
+ingress:
+  enabled: true
+monitoring:
+  prometheus:
+    enabled: true
+  grafana:
+    enabled: true
+  jaeger:
+    enabled: false    # optional on-prem; reduce footprint if needed
+  loki:
+    enabled: true

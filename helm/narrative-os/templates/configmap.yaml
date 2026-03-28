@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "narrative-os.fullname" . }}-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "narrative-os.labels" . | nindent 4 }}
+data:
+  APP_ENV: "production"
+  DATABASE_BACKEND: "postgres"
+  QUEUE_BACKEND: "redis"
+  LLM_PROVIDER: {{ .Values.llmProvider | quote }}
+  OLLAMA_ENDPOINT: {{ .Values.ollamaEndpoint | quote }}
+  EMBEDDING_OFFLINE: {{ .Values.embedding.offline | toString | quote }}
+  EMBEDDING_MODEL_NAME: {{ .Values.embedding.modelName | quote }}
+  MULTI_TENANT: {{ .Values.multiTenant.enabled | toString | quote }}
+  SECRETS_PROVIDER: {{ .Values.secrets.provider | quote }}
+  {{- if eq .Values.secrets.provider "vault" }}
+  VAULT_ADDR: {{ .Values.secrets.vault.addr | quote }}
+  VAULT_SECRET_PATH: {{ .Values.secrets.vault.secretPath | quote }}
+  {{- end }}
+  {{- if eq .Values.secrets.provider "aws_secrets_manager" }}
+  AWS_SECRET_NAME: {{ .Values.secrets.aws.secretName | quote }}
+  AWS_REGION: {{ .Values.secrets.aws.region | quote }}
+  {{- end }}
+  DATA_RETENTION_DAYS: {{ .Values.retention.dataDays | toString | quote }}
+  AUDIT_RETENTION_DAYS: {{ .Values.retention.auditDays | toString | quote }}
+  {{- if .Values.monitoring.jaeger.enabled }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318"
+  {{- else }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ""
+  {{- end }}

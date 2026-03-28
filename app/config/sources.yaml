@@ -1,0 +1,19 @@
+sources:
+
+  # ── Open / no-key sources (always on) ──────────────────────────────────────
+  reddit:
+    enabled: true
+
+  rss:
+    enabled: true
+
+  google_news:
+    enabled: true
+
+  # ── Social media sources (set enabled: true after adding credentials) ──────
+  twitter:
+    enabled: true
+
+  # ── Intelligence / historical sources ────────────────────────────────────
+  commoncrawl:
+    enabled: true    # CC CDX Index + WARC HTTP range fetch — no auth needed

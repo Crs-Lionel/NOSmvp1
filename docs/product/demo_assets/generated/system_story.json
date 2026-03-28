@@ -1,0 +1,16 @@
+{
+  "storyboard": "System story",
+  "purpose": "Show operational readiness, trust, and platform governance.",
+  "capture_targets": [
+    "system metrics",
+    "source readiness scorecards",
+    "trust scorecards",
+    "deployment capability and readiness"
+  ],
+  "required_signals": [
+    "system_metrics",
+    "source_scorecards",
+    "trust_scorecards"
+  ],
+  "asset_file": "system_story.png"
+}

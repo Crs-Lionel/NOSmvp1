@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-03-24T06:22:48.036140+00:00",
+  "asset_count": 5,
+  "assets": [
+    {
+      "storyboard": "Command story",
+      "purpose": "Show the decision surface and immediate operator direction.",
+      "capture_targets": [
+        "workflow navigation and breadcrumbs",
+        "command summary cards",
+        "top threats",
+        "selected narrative trust and status"
+      ],
+      "required_signals": [
+        "top_threats",
+        "nti_scores",
+        "pipeline_health"
+      ],
+      "asset_file": "command_story.png"
+    },
+    {
+      "storyboard": "Investigation story",
+      "purpose": "Show a full narrative case file with evidence and linkage.",
+      "capture_targets": [
+        "case file summary",
+        "timeline and mutation summary",
+        "actor and source linkage",
+        "annotations and saved snapshots"
+      ],
+      "required_signals": [
+        "source_provenance",
+        "propagation",
+        "actors"
+      ],
+      "asset_file": "investigation_story.png"
+    },
+    {
+      "storyboard": "Response story",
+      "purpose": "Show governed anti-narrative creation and approval workflow.",
+      "capture_targets": [
+        "response workspace summary",
+        "approval queue",
+        "deployment readiness",
+        "governance and review markers"
+      ],
+      "required_signals": [
+        "generated_assets",
+        "approval_queue",
+        "deployment_channels"
+      ],
+      "asset_file": "response_story.png"
+    },
+    {
+      "storyboard": "Outcome story",
+      "purpose": "Show measurable impact and next-step guidance.",
+      "capture_targets": [
+        "outcome review",
+        "response effectiveness summary",
+        "NTI trajectory",
+        "baseline comparison and next-step guidance"
+      ],
+      "required_signals": [
+        "deployments",
+        "trajectory",
+        "effectiveness"
+      ],
+      "asset_file": "outcome_story.png"
+    },
+    {
+      "storyboard": "System story",
+      "purpose": "Show operational readiness, trust, and platform governance.",
+      "capture_targets": [
+        "system metrics",
+        "source readiness scorecards",
+        "trust scorecards",
+        "deployment capability and readiness"
+      ],
+      "required_signals": [
+        "system_metrics",
+        "source_scorecards",
+        "trust_scorecards"
+      ],
+      "asset_file": "system_story.png"
+    }
+  ]
+}

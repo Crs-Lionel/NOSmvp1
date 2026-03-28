@@ -1,0 +1,23 @@
+## Dedicated VPC — Single-tenant, client-specific cloud
+replicaCount:
+  api: 2
+  worker: 1
+multiTenant:
+  enabled: false
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+secrets:
+  provider: vault
+ingress:
+  enabled: true
+monitoring:
+  prometheus:
+    enabled: true
+  grafana:
+    enabled: true
+  jaeger:
+    enabled: true
+  loki:
+    enabled: true
